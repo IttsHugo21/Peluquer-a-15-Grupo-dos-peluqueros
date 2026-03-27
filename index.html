@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grupo Dos Peluqueros | Estilo y Cuidado en Zaragoza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+        
+        :root {
+            --primary: #1a1a1a;
+            --accent: #c5a059;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .brand { font-family: 'Playfair Display', serif; }
+        
+        .bg-gold { background-color: var(--accent); }
+        .text-gold { color: var(--accent); }
+        .border-gold { border-color: var(--accent); }
+        
+        .legal-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 100;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 overflow-x-hidden">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="brand text-2xl font-bold tracking-tighter">GRUPO DOS <span class="text-gold">PELUQUEROS</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8 font-medium">
+                        <a href="#inicio" class="hover:text-gold transition">Inicio</a>
+                        <a href="#servicios" class="hover:text-gold transition">Servicios</a>
+                        <a href="#contacto" class="hover:text-gold transition">Contacto</a>
+                        <a href="#contacto" class="bg-gold text-white px-6 py-2 rounded-full hover:bg-black transition shadow-lg">Reservar Cita</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-gold">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative h-screen flex items-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Peluquería de lujo" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/50"></div>
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 italic">Tu estilo es <br><span class="text-gold">nuestra firma.</span></h1>
+            <p class="text-xl max-w-2xl mb-10 text-gray-200">En el centro de Zaragoza, transformamos tu imagen con técnicas de vanguardia y un trato personalizado que marca la diferencia.</p>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="#servicios" class="bg-gold text-white text-center px-8 py-4 rounded-md font-bold hover:bg-white hover:text-black transition">Nuestros Servicios</a>
+                <a href="tel:976235101" class="border-2 border-white text-white text-center px-8 py-4 rounded-md font-bold hover:bg-white hover:text-black transition">Llamar Ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats / Trust -->
+    <section class="py-12 bg-gray-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-around items-center gap-8 text-center">
+            <div>
+                <span class="block text-3xl font-bold text-gold">4.6 / 5</span>
+                <span class="text-sm text-gray-500 uppercase tracking-widest font-semibold">Valoración Google</span>
+            </div>
+            <div class="w-px h-12 bg-gray-300 hidden md:block"></div>
+            <div>
+                <span class="block text-3xl font-bold text-gold">+20 años</span>
+                <span class="text-sm text-gray-500 uppercase tracking-widest font-semibold">Experiencia</span>
+            </div>
+            <div class="w-px h-12 bg-gray-300 hidden md:block"></div>
+            <div>
+                <span class="block text-3xl font-bold text-gold">Cortes de Aragón</span>
+                <span class="text-sm text-gray-500 uppercase tracking-widest font-semibold">Ubicación Premium</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Experiencia de Cuidado Integral</h2>
+                <div class="w-20 h-1 bg-gold mx-auto"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Servicio 1 -->
+                <div class="p-8 border border-gray-100 rounded-2xl hover:shadow-2xl transition duration-300 group">
+                    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-gold transition">
+                        <i class="fa-solid fa-scissors text-2xl group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Corte y Estilo</h3>
+                    <p class="text-gray-600 mb-6">Desde cortes clásicos hasta las tendencias más actuales. Asesoramiento personalizado según tus facciones.</p>
+                    <ul class="space-y-2 text-sm font-semibold">
+                        <li><i class="fa-solid fa-check text-gold mr-2"></i> Diseño de corte mujer</li>
+                        <li><i class="fa-solid fa-check text-gold mr-2"></i> Peluquería caballero</li>
+                        <li><i class="fa-solid fa-check text-gold mr-2"></i> Peinados para eventos</li>
+                    </ul>
+                </div>
+                <!-- Servicio 2 -->
+                <div class="p-8 border border-gray-100 rounded-2xl hover:shadow-2xl transition duration-300 group">
+                    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-gold transition">
+                        <i class="fa-solid fa-wand-magic-sparkles text-2xl group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Color y Brillo</h3>
+                    <p class="text-gray-600 mb-6">Especialistas en coloración de alta calidad que respeta la salud de tu cabello.</p>
+                    <ul class="space-y-2 text-sm font-semibold">
+                        <li><i class="fa-solid fa-check text-gold mr-2"></i> Balayage y Mechas</li>
+                        <li><i class="fa-solid fa-check text-gold mr-2"></i> Coloración Orgánica</li>
+                        <li><i class="fa-solid fa-check text-gold mr-2"></i> Baños de brillo</li>
+                    </ul>
+                </div>
+                <!-- Servicio 3 -->
+                <div class="p-8 border border-gray-100 rounded-2xl hover:shadow-2xl transition duration-300 group">
+                    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-gold transition">
+                        <i class="fa-solid fa-sparkles text-2xl group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Tratamientos</h3>
+                    <p class="text-gray-600 mb-6">Recupera la vitalidad de tu melena con nuestros protocolos de nutrición y reparación.</p>
+                    <ul class="space-y-2 text-sm font-semibold">
+                        <li><i class="fa-solid fa-check text-gold mr-2"></i> Hidratación profunda</li>
+                        <li><i class="fa-solid fa-check text-gold mr-2"></i> Tratamiento de Keratina</li>
+                        <li><i class="fa-solid fa-check text-gold mr-2"></i> Detox capilar</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Información y Contacto -->
+    <section id="contacto" class="py-24 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-4xl font-bold mb-8 italic">Visítanos en <span class="text-gold">Zaragoza</span></h2>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa-solid fa-location-dot text-gold"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Dirección</h4>
+                                <p class="text-gray-400">Calle de Cortes de Aragón, 13-15, 50005 Zaragoza, España</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa-solid fa-phone text-gold"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Teléfono</h4>
+                                <a href="tel:976235101" class="text-gray-400 hover:text-gold transition">976 23 51 01</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa-solid fa-clock text-gold"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Horario de Apertura</h4>
+                                <p class="text-gray-400">Lunes a Viernes: 9:30 - 19:30<br>Sábados: 9:30 - 14:00<br>Domingos: Cerrado</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Simulación de Mapa -->
+                    <div class="mt-12 rounded-2xl overflow-hidden grayscale contrast-125 border border-white/10 h-64 relative">
+                        <div class="absolute inset-0 flex items-center justify-center bg-gray-800">
+                            <div class="text-center p-4">
+                                <i class="fa-solid fa-map-location-dot text-4xl mb-4 text-gold"></i>
+                                <p class="mb-4">Mapa de Ubicación (Google Maps)</p>
+                                <a href="https://www.google.com/maps/dir//C.+de+Cortes+de+Aragón,+13-15,+50005+Zaragoza" target="_blank" class="bg-gold text-white px-6 py-2 rounded-full text-sm font-bold">Cómo llegar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white text-gray-900 p-10 rounded-3xl shadow-2xl">
+                    <h3 class="text-3xl font-bold mb-6">Pide tu cita online</h3>
+                    <p class="text-gray-500 mb-8">Rellena el formulario y nos pondremos en contacto contigo para confirmar el horario.</p>
+                    <form id="appointmentForm" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-bold mb-2">Nombre</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-gold outline-none transition" placeholder="Tu nombre">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold mb-2">Teléfono</label>
+                                <input type="tel" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-gold outline-none transition" placeholder="Tu teléfono">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-2">Servicio de interés</label>
+                            <select class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-gold outline-none transition">
+                                <option>Corte de Pelo</option>
+                                <option>Color y Mechas</option>
+                                <option>Tratamiento Capilar</option>
+                                <option>Peinado Evento</option>
+                                <option>Otros</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-2">Mensaje o Preferencia horaria</label>
+                            <textarea rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-gold outline-none transition" placeholder="Ej: Me gustaría ir el viernes por la tarde..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gold text-white py-4 rounded-lg font-bold hover:bg-black transition shadow-xl">Enviar Solicitud</button>
+                    </form>
+                    <div id="successMessage" class="hidden mt-4 p-4 bg-green-100 text-green-700 rounded-lg text-center font-bold">
+                        ¡Gracias! Te contactaremos pronto.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 py-16">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center border-b border-gray-200 pb-12 mb-12">
+                <div class="mb-8 md:mb-0">
+                    <span class="brand text-2xl font-bold">GRUPO DOS <span class="text-gold">PELUQUEROS</span></span>
+                    <p class="text-gray-500 mt-2">Artesanía capilar en el corazón de Zaragoza.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-gray-600 hover:bg-gold hover:text-white transition shadow-sm"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-gray-600 hover:bg-gold hover:text-white transition shadow-sm"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-gray-600 hover:bg-gold hover:text-white transition shadow-sm"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between text-sm text-gray-500 gap-4">
+                <p>&copy; 2025 Grupo Dos Peluqueros. Todos los derechos reservados.</p>
+                <div class="flex flex-wrap gap-4 underline underline-offset-4">
+                    <button onclick="showLegal('aviso')">Aviso Legal</button>
+                    <button onclick="showLegal('privacidad')">Política de Privacidad</button>
+                    <button onclick="showLegal('cookies')">Política de Cookies</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modales Legales -->
+    <div id="legalModal" class="legal-modal">
+        <div class="max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-2xl relative shadow-2xl">
+            <button onclick="closeLegal()" class="absolute top-6 right-6 text-gray-400 hover:text-black text-3xl">&times;</button>
+            <div id="legalContent" class="prose prose-sm max-w-none text-gray-800">
+                <!-- El contenido se inyecta por JS -->
+            </div>
+            <div class="mt-10 pt-6 border-t border-gray-100 flex justify-end">
+                <button onclick="closeLegal()" class="bg-black text-white px-8 py-2 rounded-lg font-bold">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Manejo del formulario
+        const form = document.getElementById('appointmentForm');
+        const success = document.getElementById('successMessage');
+
+        form.onsubmit = (e) => {
+            e.preventDefault();
+            form.classList.add('hidden');
+            success.classList.remove('hidden');
+        };
+
+        // Textos Legales
+        const legalTexts = {
+            aviso: `
+                <h2 class="text-3xl font-bold mb-6">Aviso Legal</h2>
+                <p class="mb-4">En cumplimiento con el deber de información recogido en artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico, a continuación se detallan los datos del titular:</p>
+                <p><strong>Titular:</strong> Grupo Dos Peluqueros (Nombre Fiscal a definir)</p>
+                <p><strong>Domicilio:</strong> C. de Cortes de Aragón, 13-15, 50005 Zaragoza</p>
+                <p><strong>Contacto:</strong> 976 23 51 01</p>
+                <h3 class="text-xl font-bold mt-8 mb-4">Condiciones de Uso</h3>
+                <p>El acceso y uso de este sitio web atribuye la condición de usuario, aceptando plenamente las condiciones aquí expuestas. El contenido tiene carácter informativo sobre servicios de peluquería y estética.</p>
+                <h3 class="text-xl font-bold mt-8 mb-4">Propiedad Intelectual</h3>
+                <p>Todos los logotipos, textos y diseños que aparecen en este sitio son propiedad de Grupo Dos Peluqueros o cuentan con licencia de uso. Queda prohibida su reproducción sin permiso expreso.</p>
+            `,
+            privacidad: `
+                <h2 class="text-3xl font-bold mb-6">Política de Privacidad</h2>
+                <p class="mb-4">Responsable: Grupo Dos Peluqueros.</p>
+                <p class="mb-4"><strong>Finalidad:</strong> Gestionar las solicitudes de cita y contacto realizadas a través de la web.</p>
+                <p class="mb-4"><strong>Legitimación:</strong> El consentimiento del usuario al enviar el formulario.</p>
+                <p class="mb-4"><strong>Conservación:</strong> Los datos se conservarán el tiempo necesario para cumplir con la finalidad de la consulta o hasta que el usuario solicite su supresión.</p>
+                <h3 class="text-xl font-bold mt-8 mb-4">Derechos</h3>
+                <p>Usted tiene derecho a acceder, rectificar o suprimir sus datos personales escribiendo a nuestra dirección física en Zaragoza o contactando por teléfono.</p>
+                <p class="mt-4 italic">No compartimos sus datos con terceros bajo ninguna circunstancia ajena al servicio solicitado.</p>
+            `,
+            cookies: `
+                <h2 class="text-3xl font-bold mb-6">Política de Cookies</h2>
+                <p class="mb-4">Este sitio web utiliza cookies propias y de terceros para mejorar la experiencia de usuario y realizar análisis estadísticos.</p>
+                <h3 class="text-xl font-bold mt-8 mb-4">¿Qué es una cookie?</h3>
+                <p>Una cookie es un pequeño archivo de texto que se descarga en su equipo al acceder a determinadas páginas web. Permiten a una web recordar información sobre su visita.</p>
+                <h3 class="text-xl font-bold mt-8 mb-4">Cookies utilizadas:</h3>
+                <ul class="list-disc pl-6 space-y-2">
+                    <li><strong>Técnicas:</strong> Necesarias para el funcionamiento de la web.</li>
+                    <li><strong>Analíticas:</strong> Nos permiten medir el número de visitas y mejorar la navegación.</li>
+                </ul>
+                <h3 class="text-xl font-bold mt-8 mb-4">Gestión de cookies</h3>
+                <p>Usted puede permitir, bloquear o eliminar las cookies instaladas en su equipo mediante la configuración de las opciones del navegador instalado en su ordenador.</p>
+            `
+        };
+
+        function showLegal(type) {
+            document.getElementById('legalContent').innerHTML = legalTexts[type];
+            document.getElementById('legalModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLegal() {
+            document.getElementById('legalModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close on background click
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('legalModal')) {
+                closeLegal();
+            }
+        };
+
+        // Mobile Menu
+        const btn = document.getElementById('mobile-menu-button');
+        btn.onclick = () => {
+            const nav = document.querySelector('.hidden.md\\:block');
+            nav.classList.toggle('hidden');
+        };
+    </script>
+</body>
+</html>
